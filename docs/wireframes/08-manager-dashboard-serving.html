@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СУО - Панель менеджера (обслуживание)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .pulse-ring {
+            animation: pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulseRing {
+            0%, 100% {
+                transform: scale(0.95);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .animate-pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex">
+    <!-- Sidebar - Queue -->
+    <div class="w-80 bg-white border-r border-slate-200 flex flex-col">
+        <!-- Sidebar Header -->
+        <div class="p-6 border-b border-slate-200">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-bold text-slate-900">Очередь</h2>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-100 text-blue-700 text-xs font-semibold rounded-lg">
+                    <div class="w-1.5 h-1.5 bg-blue-500 rounded-full pulse-ring"></div>
+                    Обслуживание
+                </span>
+            </div>
+            <p class="text-sm text-slate-600">Физическое лицо</p>
+        </div>
+
+        <!-- Current Customer Card -->
+        <div class="p-4 border-b border-slate-200 bg-gradient-to-br from-blue-50 to-blue-100">
+            <p class="text-xs font-semibold text-blue-900 mb-2 uppercase tracking-wide">Текущий клиент</p>
+            <div class="bg-white rounded-xl p-4 border-2 border-blue-300">
+                <div class="flex items-center gap-3 mb-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center">
+                        <span class="text-xl font-black text-white">i02</span>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-slate-900">Иванова Анна</h3>
+                        <p class="text-xs text-slate-600">45 лет · ИИН: 770823******</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                    <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span class="text-slate-600">Обслуживается: <span class="font-semibold text-blue-600">8 мин</span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Queue List -->
+        <div class="flex-1 overflow-y-auto p-4 space-y-2">
+            <!-- Booking Ticket -->
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 opacity-75">
+                <div class="flex items-start justify-between mb-2">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xl font-black text-slate-900">b05</span>
+                            <span class="px-2 py-0.5 bg-blue-600 text-white text-xs font-bold rounded">b</span>
+                        </div>
+                        <p class="text-xs text-slate-600">Петров Игорь, 32 года</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-slate-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>Ждет: 16 мин</span>
+                </div>
+            </div>
+
+            <!-- Other tickets... -->
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 opacity-75">
+                <div class="flex items-start justify-between mb-2">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xl font-black text-slate-900">p12</span>
+                            <span class="px-2 py-0.5 bg-amber-600 text-white text-xs font-bold rounded">p</span>
+                        </div>
+                        <p class="text-xs text-slate-600">Сидорова Мария, 54 года</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-slate-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>Ждет: 13 мин</span>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 opacity-75">
+                <div class="flex items-start justify-between mb-2">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xl font-black text-slate-900">m08</span>
+                            <span class="px-2 py-0.5 bg-slate-500 text-white text-xs font-bold rounded">m</span>
+                        </div>
+                        <p class="text-xs text-slate-600">Козлов Дмитрий, 28 лет</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-slate-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>Ждет: 11 мин</span>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 opacity-75">
+                <div class="flex items-start justify-between mb-2">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xl font-black text-slate-900">m15</span>
+                            <span class="px-2 py-0.5 bg-slate-500 text-white text-xs font-bold rounded">m</span>
+                        </div>
+                        <p class="text-xs text-slate-600">Нурланова Айгуль, 36 лет</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-slate-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>Ждет: 9 мин</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Queue Summary -->
+        <div class="p-4 border-t border-slate-200 bg-slate-50">
+            <div class="grid grid-cols-3 gap-3 text-center">
+                <div>
+                    <p class="text-2xl font-bold text-slate-900">4</p>
+                    <p class="text-xs text-slate-600">В очереди</p>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-emerald-600">12</p>
+                    <p class="text-xs text-slate-600">Обслужено</p>
+                </div>
+                <div>
+                    <p class="text-2xl font-bold text-slate-900">18</p>
+                    <p class="text-xs text-slate-600">Ср. время</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col">
+        <!-- Header -->
+        <div class="bg-white border-b border-slate-200 px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center">
+                        <span class="text-xl font-black text-white">3</span>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-bold text-slate-900">Окно № 3</h1>
+                        <p class="text-sm text-slate-600">Иванов Иван · Алматы Центральный</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button disabled class="h-10 px-4 bg-slate-100 text-slate-400 font-medium rounded-lg cursor-not-allowed opacity-50">
+                        Пауза
+                    </button>
+                    <button disabled class="h-10 px-4 bg-slate-100 text-slate-400 font-medium rounded-lg cursor-not-allowed opacity-50">
+                        Завершить сеанс
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Area - Serving Customer -->
+        <div class="flex-1 overflow-y-auto p-6">
+            <!-- Customer Info Card -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+                <div class="flex items-start justify-between mb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center">
+                            <span class="text-3xl font-black text-white">i02</span>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-900 mb-1">Иванова Анна Сергеевна</h2>
+                            <div class="flex items-center gap-3 text-sm text-slate-600">
+                                <span>45 лет</span>
+                                <span>·</span>
+                                <span>ИИН: 770823401234</span>
+                                <span>·</span>
+                                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-red-100 text-red-700 text-xs font-semibold rounded">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                    </svg>
+                                    Инвалид (i)
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="h-10 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg transition-all">
+                        Открыть CRM карточку
+                    </button>
+                </div>
+
+                <!-- Service Time Indicator -->
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center animate-pulse-slow">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-blue-900">Время обслуживания</p>
+                                <p class="text-xs text-blue-700">Началось в 15:37</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-3xl font-black text-blue-600">08:24</p>
+                            <p class="text-xs text-slate-500">мин:сек</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Requested Services -->
+                <div class="mb-6">
+                    <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                        </svg>
+                        Запрошенные услуги
+                    </h3>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
+                            <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-slate-900">Консультация по кредитам</p>
+                                <p class="text-xs text-slate-500">Потребительские и ипотечные кредиты</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex gap-3">
+                    <button class="flex-1 h-12 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition-all flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+                        </svg>
+                        Перенаправить
+                    </button>
+                    <button class="flex-1 h-12 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition-all flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Отложить
+                    </button>
+                    <button class="flex-1 h-12 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-lg transition-all flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        Завершить обслуживание
+                    </button>
+                </div>
+            </div>
+
+            <!-- Notes Section -->
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h3 class="text-sm font-bold text-slate-900 mb-3">Заметки о клиенте</h3>
+                <textarea
+                    class="w-full h-24 p-3 border-2 border-slate-200 rounded-xl focus:border-emerald-600 focus:outline-none transition-all resize-none"
+                    placeholder="Добавьте заметки о встрече с клиентом..."
+                ></textarea>
+            </div>
+        </div>
+
+        <!-- Footer Stats -->
+        <div class="bg-white border-t border-slate-200 px-6 py-4">
+            <div class="flex items-center justify-between text-sm">
+                <div class="flex items-center gap-6">
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 bg-blue-500 rounded-full pulse-ring"></div>
+                        <span class="text-slate-600">Сеанс активен: <span class="font-semibold text-slate-900">3ч 32м</span></span>
+                    </div>
+                    <div class="w-px h-4 bg-slate-200"></div>
+                    <span class="text-slate-600">Среднее время обслуживания: <span class="font-semibold text-slate-900">18 мин</span></span>
+                </div>
+                <span class="text-slate-500">15:45 · 26 января 2026</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wireframe Annotation -->
+    <div class="fixed bottom-4 left-4 bg-slate-900 text-white px-4 py-2 rounded-lg text-xs font-mono z-50">
+        Wireframe 08: Manager Dashboard - Serving Customer (i02 - Иванова Анна)
+    </div>
+</body>
+</html>

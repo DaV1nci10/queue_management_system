@@ -1,0 +1,97 @@
+<div class="space-y-6">
+  <!-- Back Link -->
+  <%= link_to branches_path, class: "inline-flex items-center gap-1 text-gray-600 hover:text-emerald-600" do %>
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+    </svg>
+    <%= t('back') %>
+  <% end %>
+
+  <!-- Branch Info -->
+  <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+    <div class="flex items-center gap-3">
+      <div class="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center">
+        <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-xl font-bold text-gray-900"><%= @branch.name %></h1>
+        <% if @branch.address.present? %>
+          <p class="text-gray-500 text-sm"><%= @branch.address %></p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ticket Form -->
+  <%= form_with url: branch_tickets_path(@branch), method: :post, class: "space-y-6" do |f| %>
+    <!-- Services Selection -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <h2 class="text-lg font-semibold text-gray-900 mb-4"><%= t('branches.show.select_service') %></h2>
+
+      <div class="space-y-3">
+        <% @services.each do |service| %>
+          <label class="flex items-center p-4 border border-gray-200 rounded-lg cursor-pointer hover:border-emerald-300 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50 transition-all">
+            <input type="checkbox" name="service_ids[]" value="<%= service.id %>"
+                   class="w-5 h-5 text-emerald-600 border-gray-300 rounded focus:ring-emerald-500">
+            <div class="ml-4 flex-1">
+              <span class="font-medium text-gray-900"><%= service.name %></span>
+              <% if service.segment.present? %>
+                <span class="ml-2 text-xs text-gray-500">(<%= service.segment_name %>)</span>
+              <% end %>
+            </div>
+            <% if service.estimated_duration_minutes %>
+              <span class="text-sm text-gray-400">~<%= service.estimated_duration_minutes %> <%= t('tickets.show.minutes') %></span>
+            <% end %>
+          </label>
+        <% end %>
+      </div>
+
+      <% if @services.empty? %>
+        <p class="text-gray-500 text-center py-4">Нет доступных услуг</p>
+      <% end %>
+    </div>
+
+    <!-- Customer Info -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <h2 class="text-lg font-semibold text-gray-900 mb-4"><%= t('customers.iin.label') %></h2>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1"><%= t('customers.iin.label') %> *</label>
+          <input type="text" name="customer[iin]" required
+                 pattern="\d{12}" maxlength="12"
+                 placeholder="<%= t('customers.iin.placeholder') %>"
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-lg tracking-wider">
+          <p class="mt-1 text-sm text-gray-500"><%= t('customers.iin.hint') %></p>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1"><%= t('customers.phone.label') %></label>
+          <input type="tel" name="customer[phone]"
+                 placeholder="<%= t('customers.phone.placeholder') %>"
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+        </div>
+      </div>
+    </div>
+
+    <!-- Priority Option -->
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <label class="flex items-start gap-3 cursor-pointer">
+        <input type="checkbox" name="ticket[is_priority]" value="true"
+               class="mt-1 w-5 h-5 text-emerald-600 border-gray-300 rounded focus:ring-emerald-500">
+        <div>
+          <span class="font-medium text-gray-900"><%= t('tickets.new.priority.label') %></span>
+          <p class="text-sm text-gray-500"><%= t('tickets.new.priority.disability') %></p>
+        </div>
+      </label>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit"
+            class="w-full py-4 px-6 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-sm transition-colors text-lg">
+      <%= t('tickets.new.submit') %>
+    </button>
+  <% end %>
+</div>

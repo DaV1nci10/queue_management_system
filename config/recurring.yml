@@ -1,0 +1,70 @@
+# Solid Queue Recurring Jobs Configuration
+# Schedule format: cron syntax or Rails ActiveSupport::Duration
+#
+# Cron format:
+# * * * * *
+# | | | | |
+# | | | | └─── day of week (0-7, Sunday=0 or 7)
+# | | | └───── month (1-12)
+# | | └─────── day of month (1-31)
+# | └───────── hour (0-23)
+# └─────────── minute (0-59)
+
+production:
+  # CRITICAL JOBS - Run frequently, high priority
+  
+  # Auto-close tickets that have been in 'serving' status for more than 3 hours
+  auto_close_stuck_tickets:
+    class: AutoCloseStuckTicketsJob
+    queue: critical
+    schedule: every 15 minutes
+  
+  # Monitors system health and alerts on failures
+  heartbeat_check:
+    class: HeartbeatCheckJob
+    queue: critical
+    schedule: every 30 seconds
+  
+  # Checks and prevents window number conflicts
+  window_conflict_check:
+    class: WindowConflictCheckJob
+    queue: critical
+    schedule: every 30 seconds
+  
+  # Syncs data from external systems (CRM/Adata)
+  sync_external_status:
+    class: SyncExternalStatusJob
+    queue: critical
+    schedule: every 15 minutes
+  
+  # MAINTENANCE JOBS - Run periodically
+  
+  # Ensures no orphaned or stuck manager sessions
+  manager_logout_guard:
+    class: ManagerLogoutGuardJob
+    queue: critical
+    schedule: every 1 minute
+  
+  # Cleans up old inactive tickets from database
+  clear_inactive_tickets:
+    class: ClearInactiveTicketsJob
+    queue: default
+    schedule: every 10 minutes
+  
+  # REPORTING JOBS - Run daily
+  
+  # Compiles and sends daily summary reports
+  send_daily_report:
+    class: SendDailyReportJob
+    queue: default
+    schedule: every day at 8pm
+
+development:
+  # Same jobs but less frequent for development
+  auto_close_stuck_tickets:
+    class: AutoCloseStuckTicketsJob
+    schedule: every 30 minutes
+  
+  clear_inactive_tickets:
+    class: ClearInactiveTicketsJob
+    schedule: every 30 minutes

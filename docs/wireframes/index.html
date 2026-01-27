@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СУО - Wireframe Gallery</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .wireframe-card {
+            transition: all 0.3s ease;
+        }
+
+        .wireframe-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-slate-900">СУО Wireframes</h1>
+                    <p class="text-slate-600 mt-1">Queue Management System - Bereke Bank</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-emerald-100 text-emerald-700">
+                        5 / 12 Complete
+                    </span>
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-700">
+                        Customer Flow ✓
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12">
+        <!-- Design System Info -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-12 border border-slate-200">
+            <h2 class="text-2xl font-bold text-slate-900 mb-4">Design Direction: Confident Clarity</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div>
+                    <h3 class="font-semibold text-slate-900 mb-2">Brand Color</h3>
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 bg-emerald-600 rounded-lg"></div>
+                        <div>
+                            <p class="text-sm font-mono text-slate-600">#059669</p>
+                            <p class="text-xs text-slate-500">Emerald 600</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-slate-900 mb-2">Typography</h3>
+                    <p class="text-sm text-slate-600">Inter (Cyrillic support)</p>
+                    <p class="text-xs text-slate-500 mt-1">400, 500, 600, 700, 800, 900</p>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-slate-900 mb-2">Framework</h3>
+                    <p class="text-sm text-slate-600">Tailwind CSS</p>
+                    <p class="text-xs text-slate-500 mt-1">Production-ready HTML</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Customer Flow (Mobile) -->
+        <section class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-1 h-8 bg-emerald-600 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-slate-900">Customer Flow (Mobile)</h2>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-700">
+                    5 Complete
+                </span>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Wireframe 01 -->
+                <a href="01-customer-welcome.html" target="_blank" class="wireframe-card bg-white rounded-xl shadow-md overflow-hidden border border-slate-200 hover:border-emerald-300">
+                    <div class="bg-gradient-to-br from-emerald-50 to-emerald-100 p-6 flex items-center justify-center" style="height: 240px;">
+                        <div class="bg-white rounded-lg shadow-lg p-4 w-40">
+                            <div class="text-center">
+                                <div class="w-10 h-10 bg-emerald-100 rounded-xl mx-auto mb-2"></div>
+                                <div class="h-3 bg-slate-200 rounded mb-2"></div>
+                                <div class="h-2 bg-slate-100 rounded mb-4"></div>
+                                <div class="space-y-2">
+                                    <div class="h-12 bg-emerald-50 border-2 border-emerald-200 rounded-lg"></div>
+                                    <div class="h-12 bg-blue-50 border-2 border-blue-200 rounded-lg"></div>
+                                    <div class="h-12 bg-amber-50 border-2 border-amber-200 rounded-lg"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-semibold text-slate-900">01. Welcome Page</h3>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-700">✓</span>
+                        </div>
+                        <p class="text-sm text-slate-600">QR landing, segment selection, language toggle</p>
+                    </div>
+                </a>
+
+                <!-- Wireframe 02 -->
+                <a href="02-customer-iin-input.html" target="_blank" class="wireframe-card bg-white rounded-xl shadow-md overflow-hidden border border-slate-200 hover:border-emerald-300">
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 flex items-center justify-center" style="height: 240px;">
+                        <div class="bg-white rounded-lg shadow-lg p-4 w-40">
+                            <div class="text-center">
+                                <div class="w-10 h-10 bg-emerald-100 rounded-xl mx-auto mb-2"></div>
+                                <div class="h-3 bg-slate-200 rounded mb-3"></div>
+                                <div class="flex gap-1 justify-center mb-4">
+                                    <div class="w-4 h-6 bg-emerald-100 rounded"></div>
+                                    <div class="w-4 h-6 bg-emerald-100 rounded"></div>
+                                    <div class="w-4 h-6 bg-emerald-100 rounded"></div>
+                                    <div class="w-4 h-6 bg-slate-100 rounded"></div>
+                                    <div class="w-4 h-6 bg-slate-100 rounded"></div>
+                                    <div class="w-4 h-6 bg-slate-100 rounded"></div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-1">
+                                    <div class="h-6 bg-slate-100 rounded"></div>
+                                    <div class="h-6 bg-slate-100 rounded"></div>
+                                    <div class="h-6 bg-slate-100 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-semibold text-slate-900">02. IIN Input</h3>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-700">✓</span>
+                        </div>
+                        <p class="text-sm text-slate-600">12-digit keypad, progressive fill animation</p>
+                    </div>
+                </a>
+
+                <!-- Wireframe 03 -->
+                <a href="03-customer-service-selection.html" target="_blank" class="wireframe-card bg-white rounded-xl shadow-md overflow-hidden border border-slate-200 hover:border-emerald-300">
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 flex items-center justify-center" style="height: 240px;">
+                        <div class="bg-white rounded-lg shadow-lg p-4 w-40">
+                            <div class="space-y-2">
+                                <div class="flex gap-2 items-center p-2 bg-emerald-50 border border-emerald-200 rounded">
+                                    <div class="w-3 h-3 bg-emerald-600 rounded"></div>
+                                    <div class="flex-1 h-2 bg-emerald-200 rounded"></div>
+                                </div>
+                                <div class="flex gap-2 items-center p-2 bg-slate-50 border border-slate-200 rounded">
+                                    <div class="w-3 h-3 border border-slate-300 rounded"></div>
+                                    <div class="flex-1 h-2 bg-slate-200 rounded"></div>
+                                </div>
+                                <div class="flex gap-2 items-center p-2 bg-slate-50 border border-slate-200 rounded">
+                                    <div class="w-3 h-3 border border-slate-300 rounded"></div>
+                                    <div class="flex-1 h-2 bg-slate-200 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-semibold text-slate-900">03. Service Selection</h3>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-700">✓</span>
+                        </div>
+                        <p class="text-sm text-slate-600">Multi-select services, estimated time</p>
+                    </div>
+                </a>
+
+                <!-- Wireframe 04 -->
+                <a href="04-customer-ticket-waiting.html" target="_blank" class="wireframe-card bg-white rounded-xl shadow-md overflow-hidden border border-slate-200 hover:border-emerald-300">
+                    <div class="bg-gradient-to-br from-slate-100 to-slate-200 p-6 flex items-center justify-center" style="height: 240px;">
+                        <div class="bg-white rounded-lg shadow-lg p-4 w-40">
+                            <div class="text-center">
+                                <div class="h-2 bg-slate-200 rounded mb-2"></div>
+                                <div class="text-4xl font-black text-emerald-600 mb-2">m03</div>
+                                <div class="h-px bg-slate-200 mb-2"></div>
+                                <div class="bg-emerald-100 rounded-lg p-3 mb-2">
+                                    <div class="text-2xl font-black text-emerald-600">5</div>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="h-8 bg-slate-50 border border-slate-200 rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-semibold text-slate-900">04. Ticket - Waiting</h3>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-700">✓</span>
+                        </div>
+                        <p class="text-sm text-slate-600">Queue position, real-time updates</p>
+                    </div>
+                </a>
+
+                <!-- Wireframe 05 -->
+                <a href="05-customer-ticket-called.html" target="_blank" class="wireframe-card bg-white rounded-xl shadow-md overflow-hidden border border-slate-200 hover:border-emerald-300">
+                    <div class="bg-gradient-to-br from-emerald-500 to-emerald-600 p-6 flex items-center justify-center" style="height: 240px;">
+                        <div class="bg-white rounded-lg shadow-xl p-4 w-40">
+                            <div class="text-center">
+                                <div class="w-12 h-12 bg-emerald-100 rounded-full mx-auto mb-2"></div>
+                                <div class="h-3 bg-slate-200 rounded mb-2"></div>
+                                <div class="text-3xl font-black text-emerald-600 mb-2">m03</div>
+                                <div class="h-px bg-slate-200 mb-2"></div>
+                                <div class="bg-emerald-100 border-2 border-emerald-200 rounded-lg p-2">
+                                    <div class="text-3xl font-black text-emerald-600">3</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-semibold text-slate-900">05. Ticket - Called</h3>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-100 text-emerald-700">✓</span>
+                        </div>
+                        <p class="text-sm text-slate-600">Animated alert, window number prominent</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Section: Manager Interface (Pending) -->
+        <section class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-1 h-8 bg-blue-600 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-slate-900">Manager Interface (Desktop)</h2>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-200 text-slate-700">
+                    Pending
+                </span>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 opacity-50">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden border-2 border-dashed border-slate-300">
+                    <div class="bg-slate-100 p-6" style="height: 240px;"></div>
+                    <div class="p-5">
+                        <h3 class="font-semibold text-slate-700 mb-1">06. Manager Login</h3>
+                        <p class="text-sm text-slate-500">Email, branch selector, window number</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden border-2 border-dashed border-slate-300">
+                    <div class="bg-slate-100 p-6" style="height: 240px;"></div>
+                    <div class="p-5">
+                        <h3 class="font-semibold text-slate-700 mb-1">07. Dashboard - Idle</h3>
+                        <p class="text-sm text-slate-500">Queue sidebar, "Следующий" button</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden border-2 border-dashed border-slate-300">
+                    <div class="bg-slate-100 p-6" style="height: 240px;"></div>
+                    <div class="p-5">
+                        <h3 class="font-semibold text-slate-700 mb-1">08. Dashboard - Serving</h3>
+                        <p class="text-sm text-slate-500">Current customer, service actions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Admin Dashboard (Pending) -->
+        <section class="mb-16">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-1 h-8 bg-purple-600 rounded-full"></div>
+                <h2 class="text-2xl font-bold text-slate-900">Admin Dashboard (Desktop)</h2>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-200 text-slate-700">
+                    Pending
+                </span>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 opacity-50">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden border-2 border-dashed border-slate-300">
+                    <div class="bg-slate-100 p-6" style="height: 240px;"></div>
+                    <div class="p-5">
+                        <h3 class="font-semibold text-slate-700 mb-1">11. Branch Overview</h3>
+                        <p class="text-sm text-slate-500">Metrics cards, alerts, manager grid</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden border-2 border-dashed border-slate-300">
+                    <div class="bg-slate-100 p-6" style="height: 240px;"></div>
+                    <div class="p-5">
+                        <h3 class="font-semibold text-slate-700 mb-1">12. Queue Monitoring</h3>
+                        <p class="text-sm text-slate-500">Data table, filters, actions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-16">
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm text-slate-600">Wireframes for Queue Management System (СУО)</p>
+                    <p class="text-xs text-slate-400 mt-1">Bereke Bank · January 2026</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-sm font-medium text-slate-900">Design Direction</p>
+                    <p class="text-xs text-slate-500 mt-1">Confident Clarity</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

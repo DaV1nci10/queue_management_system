@@ -1,0 +1,144 @@
+kk:
+  # Common
+  app_name: "Кезекті басқару жүйесі"
+  save: "Сақтау"
+  cancel: "Болдырмау"
+  back: "Артқа"
+  next: "Келесі"
+  loading: "Жүктелуде..."
+  error: "Қате"
+  success: "Сәтті"
+
+  # Navigation
+  nav:
+    home: "Басты бет"
+    branches: "Филиалдар"
+    queue: "Кезек"
+    manager: "Менеджер"
+
+  # Branches
+  branches:
+    index:
+      title: "Филиалды таңдаңыз"
+      subtitle: "Сізге жақын банк филиалын таңдаңыз"
+    show:
+      services: "Қолжетімді қызметтер"
+      select_service: "Қызметті таңдаңыз"
+
+  # Services
+  services:
+    segments:
+      individual: "Жеке тұлғалар"
+      sole_proprietor: "ЖК"
+      legal_entity: "Заңды тұлғалар"
+      premier: "Premier"
+
+  # Customers
+  customers:
+    iin:
+      label: "ЖСН"
+      placeholder: "12 санды ЖСН енгізіңіз"
+      hint: "Жеке сәйкестендіру нөмірі"
+      invalid: "ЖСН 12 саннан тұруы керек"
+    phone:
+      label: "Телефон нөмірі"
+      placeholder: "+7 (___) ___-__-__"
+    name:
+      label: "Аты-жөні"
+      placeholder: "Атыңызды енгізіңіз"
+
+  # Tickets
+  tickets:
+    new:
+      title: "Талон алу"
+      priority:
+        label: "Басым қызмет көрсету"
+        disability: "Мен мүгедекпін"
+      submit: "Талон алу"
+    show:
+      title: "Сіздің талоныңыз"
+      your_number: "Сіздің нөміріңіз"
+      people_ahead: "Сіздің алдыңызда"
+      people_ahead_count:
+        zero: "Сіз келесісіз!"
+        one: "%{count} адам"
+        few: "%{count} адам"
+        many: "%{count} адам"
+        other: "%{count} адам"
+      wait_time: "Шамамен күту уақыты"
+      minutes: "мин"
+      service: "Қызмет"
+      branch: "Филиал"
+      status: "Күй"
+    statuses:
+      waiting: "Күту"
+      called: "Шақырылды"
+      serving: "Қызмет көрсетілуде"
+      completed: "Аяқталды"
+      cancelled: "Болдырылмады"
+    called_message: "Терезеге келіңіз"
+
+  # Manager
+  manager:
+    session:
+      title: "Менеджер кірісі"
+      email: "Email"
+      password: "Құпия сөз"
+      submit: "Кіру"
+      invalid: "Қате email немесе құпия сөз"
+    queue:
+      title: "Кезек"
+      waiting: "Күтуде"
+      no_customers: "Кезекте клиенттер жоқ"
+      call_next: "Келесіні шақыру"
+      current_customer: "Ағымдағы клиент"
+    service:
+      start: "Қызмет көрсетуді бастау"
+      complete: "Аяқтау"
+      result:
+        label: "Нәтиже"
+        success: "Сәтті"
+        failure: "Сәтсіз"
+        redirected: "Бағытталды"
+    ticket_services:
+      statuses:
+        pending: "Күтуде"
+        in_progress: "Орындалуда"
+        completed: "Аяқталды"
+        redirected: "Бағытталды"
+
+  # Time formats
+  time:
+    formats:
+      short: "%H:%M"
+      default: "%d.%m.%Y %H:%M"
+
+  # Date formats
+  date:
+    formats:
+      default: "%d.%m.%Y"
+
+  # ActiveRecord errors
+  activerecord:
+    errors:
+      models:
+        customer:
+          attributes:
+            iin:
+              blank: "бос болмауы керек"
+              taken: "тіркелген"
+              invalid: "12 саннан тұруы керек"
+        ticket:
+          attributes:
+            branch:
+              required: "таңдалуы керек"
+            customer:
+              required: "көрсетілуі керек"
+
+  # Flash messages
+  flash:
+    ticket_created: "Талон сәтті жасалды"
+    ticket_cancelled: "Талон болдырылмады"
+    service_started: "Қызмет көрсету басталды"
+    service_completed: "Қызмет көрсету аяқталды"
+    login_required: "Жүйеге кіру қажет"

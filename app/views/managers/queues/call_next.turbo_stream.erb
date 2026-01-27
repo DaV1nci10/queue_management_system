@@ -1,0 +1,7 @@
+<%= turbo_stream.update "current_service" do %>
+  <% if @ticket_service %>
+    <%= render 'manager/ticket_services/current', ticket_service: @ticket_service %>
+  <% end %>
+<% end %>
+
+<%= turbo_stream.remove "queue_ticket_#{@ticket.id}" %>

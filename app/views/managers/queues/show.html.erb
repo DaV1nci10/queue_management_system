@@ -1,0 +1,61 @@
+<%= turbo_stream_from "manager_queue_#{@branch.id}" %>
+
+<div class="grid lg:grid-cols-3 gap-6">
+  <!-- Current Customer Panel -->
+  <div class="lg:col-span-2">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="bg-emerald-600 text-white px-6 py-4">
+        <h2 class="font-semibold"><%= t('manager.queue.current_customer') %></h2>
+      </div>
+
+      <div class="p-6">
+        <% if @current_ticket_service %>
+          <div id="current_service">
+            <%= render 'manager/ticket_services/current', ticket_service: @current_ticket_service %>
+          </div>
+        <% else %>
+          <div id="current_service" class="text-center py-12">
+            <svg class="w-16 h-16 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+            <p class="text-gray-500 mb-6">Нет клиента на обслуживании</p>
+
+            <%= button_to manager_queue_call_next_path, method: :post,
+                class: "inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-sm transition-colors" do %>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+              </svg>
+              <%= t('manager.queue.call_next') %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Queue List -->
+  <div class="lg:col-span-1">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="bg-gray-50 px-6 py-4 border-b border-gray-200">
+        <div class="flex items-center justify-between">
+          <h2 class="font-semibold text-gray-900"><%= t('manager.queue.waiting') %></h2>
+          <span class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full text-sm font-medium">
+            <%= @waiting_tickets.count %>
+          </span>
+        </div>
+      </div>
+
+      <div id="queue_list" class="divide-y divide-gray-100 max-h-[500px] overflow-y-auto">
+        <% @waiting_tickets.each do |ticket| %>
+          <%= render 'manager/queues/ticket_row', ticket: ticket %>
+        <% end %>
+
+        <% if @waiting_tickets.empty? %>
+          <div class="p-6 text-center text-gray-500">
+            <%= t('manager.queue.no_customers') %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

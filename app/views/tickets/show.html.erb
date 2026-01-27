@@ -1,0 +1,71 @@
+<%= turbo_stream_from "queue_#{@branch.id}" %>
+
+<div class="space-y-6">
+  <!-- Ticket Card -->
+  <div id="ticket_<%= @ticket.id %>" class="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+    <!-- Status Header -->
+    <div class="<%= ticket_status_bg_class(@ticket) %> px-6 py-4">
+      <div class="text-center">
+        <p class="text-sm font-medium opacity-80"><%= t('tickets.show.your_number') %></p>
+        <p class="text-5xl font-bold mt-1"><%= @ticket.number %></p>
+      </div>
+    </div>
+
+    <!-- Ticket Details -->
+    <div class="p-6 space-y-6">
+      <!-- Status -->
+      <div class="text-center">
+        <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium <%= ticket_status_badge_class(@ticket) %>">
+          <% if @ticket.called? %>
+            <span class="animate-pulse mr-2 w-2 h-2 bg-current rounded-full"></span>
+          <% end %>
+          <%= @ticket.status_name %>
+        </span>
+
+        <% if @ticket.called? %>
+          <p class="mt-3 text-lg font-semibold text-amber-600 animate-pulse">
+            <%= t('tickets.called_message') %>
+          </p>
+        <% end %>
+      </div>
+
+      <% if @ticket.waiting? %>
+        <!-- Queue Position -->
+        <div class="bg-gray-50 rounded-xl p-6 text-center">
+          <p class="text-sm text-gray-500"><%= t('tickets.show.people_ahead') %></p>
+          <p class="text-4xl font-bold text-gray-900 mt-1"><%= @ticket.people_ahead %></p>
+          <p class="text-sm text-gray-500 mt-1">
+            <%= t('tickets.show.people_ahead_count', count: @ticket.people_ahead) %>
+          </p>
+        </div>
+      <% end %>
+
+      <!-- Service Info -->
+      <div class="border-t border-gray-100 pt-4 space-y-3">
+        <div class="flex justify-between">
+          <span class="text-gray-500"><%= t('tickets.show.branch') %></span>
+          <span class="font-medium text-gray-900"><%= @branch.name %></span>
+        </div>
+
+        <% @ticket.ticket_services.includes(:service).each do |ts| %>
+          <div class="flex justify-between">
+            <span class="text-gray-500"><%= t('tickets.show.service') %></span>
+            <span class="font-medium text-gray-900"><%= ts.service.name %></span>
+          </div>
+        <% end %>
+
+        <div class="flex justify-between">
+          <span class="text-gray-500"><%= t('tickets.show.status') %></span>
+          <span class="font-medium text-gray-900"><%= @ticket.status_name %></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Branches -->
+  <div class="text-center">
+    <%= link_to branches_path, class: "text-emerald-600 hover:text-emerald-700 font-medium" do %>
+      <%= t('back') %>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,144 @@
+ru:
+  # Common
+  app_name: "Система управления очередью"
+  save: "Сохранить"
+  cancel: "Отмена"
+  back: "Назад"
+  next: "Далее"
+  loading: "Загрузка..."
+  error: "Ошибка"
+  success: "Успешно"
+
+  # Navigation
+  nav:
+    home: "Главная"
+    branches: "Филиалы"
+    queue: "Очередь"
+    manager: "Менеджер"
+
+  # Branches
+  branches:
+    index:
+      title: "Выберите филиал"
+      subtitle: "Выберите ближайший к вам филиал банка"
+    show:
+      services: "Доступные услуги"
+      select_service: "Выберите услугу"
+
+  # Services
+  services:
+    segments:
+      individual: "Физические лица"
+      sole_proprietor: "ИП"
+      legal_entity: "Юридические лица"
+      premier: "Premier"
+
+  # Customers
+  customers:
+    iin:
+      label: "ИИН"
+      placeholder: "Введите 12-значный ИИН"
+      hint: "Индивидуальный идентификационный номер"
+      invalid: "ИИН должен содержать 12 цифр"
+    phone:
+      label: "Номер телефона"
+      placeholder: "+7 (___) ___-__-__"
+    name:
+      label: "ФИО"
+      placeholder: "Введите ваше имя"
+
+  # Tickets
+  tickets:
+    new:
+      title: "Получить талон"
+      priority:
+        label: "Приоритетное обслуживание"
+        disability: "Я человек с инвалидностью"
+      submit: "Получить талон"
+    show:
+      title: "Ваш талон"
+      your_number: "Ваш номер"
+      people_ahead: "Перед вами"
+      people_ahead_count:
+        zero: "Вы следующий!"
+        one: "%{count} человек"
+        few: "%{count} человека"
+        many: "%{count} человек"
+        other: "%{count} человек"
+      wait_time: "Примерное время ожидания"
+      minutes: "мин"
+      service: "Услуга"
+      branch: "Филиал"
+      status: "Статус"
+    statuses:
+      waiting: "Ожидание"
+      called: "Вызван"
+      serving: "Обслуживается"
+      completed: "Завершено"
+      cancelled: "Отменено"
+    called_message: "Подойдите к окну"
+
+  # Manager
+  manager:
+    session:
+      title: "Вход для менеджера"
+      email: "Email"
+      password: "Пароль"
+      submit: "Войти"
+      invalid: "Неверный email или пароль"
+    queue:
+      title: "Очередь"
+      waiting: "Ожидают"
+      no_customers: "Нет клиентов в очереди"
+      call_next: "Вызвать следующего"
+      current_customer: "Текущий клиент"
+    service:
+      start: "Начать обслуживание"
+      complete: "Завершить"
+      result:
+        label: "Результат"
+        success: "Успех"
+        failure: "Неудача"
+        redirected: "Перенаправлен"
+    ticket_services:
+      statuses:
+        pending: "Ожидает"
+        in_progress: "В процессе"
+        completed: "Завершено"
+        redirected: "Перенаправлено"
+
+  # Time formats
+  time:
+    formats:
+      short: "%H:%M"
+      default: "%d.%m.%Y %H:%M"
+
+  # Date formats
+  date:
+    formats:
+      default: "%d.%m.%Y"
+
+  # ActiveRecord errors
+  activerecord:
+    errors:
+      models:
+        customer:
+          attributes:
+            iin:
+              blank: "не может быть пустым"
+              taken: "уже зарегистрирован"
+              invalid: "должен содержать 12 цифр"
+        ticket:
+          attributes:
+            branch:
+              required: "должен быть выбран"
+            customer:
+              required: "должен быть указан"
+
+  # Flash messages
+  flash:
+    ticket_created: "Талон успешно создан"
+    ticket_cancelled: "Талон отменен"
+    service_started: "Обслуживание начато"
+    service_completed: "Обслуживание завершено"
+    login_required: "Необходимо войти в систему"

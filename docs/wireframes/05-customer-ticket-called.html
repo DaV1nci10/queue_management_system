@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СУО - Ваша очередь!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 20px rgba(5, 150, 105, 0);
+            }
+        }
+
+        .pulse-glow {
+            animation: pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .bounce-slow {
+            animation: bounce 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        .shimmer-bg {
+            background: linear-gradient(90deg, #059669 0%, #10b981 50%, #059669 100%);
+            background-size: 1000px 100%;
+            animation: shimmer 3s linear infinite;
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            animation: ripple 2s infinite;
+        }
+
+        @keyframes ripple {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 1;
+            }
+            100% {
+                width: 300px;
+                height: 300px;
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-emerald-600 to-emerald-700 min-h-screen relative overflow-hidden">
+    <!-- Animated Background Ripples -->
+    <div class="absolute inset-0 flex items-center justify-center">
+        <div class="ripple" style="animation-delay: 0s;"></div>
+        <div class="ripple" style="animation-delay: 0.5s;"></div>
+        <div class="ripple" style="animation-delay: 1s;"></div>
+    </div>
+
+    <!-- Header -->
+    <div class="bg-white bg-opacity-20 backdrop-blur-sm border-b border-white border-opacity-20 relative z-10">
+        <div class="container mx-auto px-4 py-4 max-w-md">
+            <div class="flex items-center justify-between text-white">
+                <div>
+                    <h1 class="text-sm font-semibold">Филиал "Алматы Центральный"</h1>
+                    <p class="text-xs opacity-90">Физическое лицо</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 bg-white rounded-full pulse-glow"></div>
+                    <span class="text-xs font-medium">Вызван</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 pt-12 pb-8 max-w-md relative z-10">
+        <!-- Alert Icon -->
+        <div class="flex justify-center mb-8 bounce-slow">
+            <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center shadow-2xl">
+                <svg class="w-14 h-14 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Main Message -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-black text-white mb-3">
+                Ваша очередь!
+            </h1>
+            <p class="text-xl text-white text-opacity-90">
+                Пройдите к окну обслуживания
+            </p>
+        </div>
+
+        <!-- Ticket & Window Card -->
+        <div class="bg-white rounded-3xl shadow-2xl p-8 mb-6">
+            <div class="text-center mb-6">
+                <p class="text-sm font-medium text-slate-600 mb-2">Ваш номер талона</p>
+                <div class="flex items-baseline justify-center gap-2 mb-6">
+                    <span class="text-7xl font-black text-emerald-600">m</span>
+                    <span class="text-7xl font-black text-slate-900">03</span>
+                </div>
+            </div>
+
+            <!-- Divider with Icon -->
+            <div class="relative flex items-center justify-center my-6">
+                <div class="border-t-2 border-slate-200 absolute w-full"></div>
+                <div class="relative bg-white px-4">
+                    <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Window Number -->
+            <div class="text-center bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-2xl p-6 border-2 border-emerald-200">
+                <p class="text-sm font-medium text-emerald-700 mb-2">Окно обслуживания</p>
+                <div class="text-7xl font-black text-emerald-600 mb-2">3</div>
+                <div class="flex items-center justify-center gap-2 text-emerald-700">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"></path>
+                    </svg>
+                    <span class="text-sm font-semibold">Менеджер ждет вас</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Direction Arrow -->
+        <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-2xl p-6 text-center border border-white border-opacity-30">
+            <div class="flex items-center justify-center gap-3 text-white">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                </svg>
+                <p class="text-lg font-semibold">Следуйте к окну № 3</p>
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </div>
+            <p class="text-sm text-white text-opacity-80 mt-3">Не волнуйтесь, если опоздаете на несколько минут</p>
+        </div>
+
+        <!-- Additional Info -->
+        <div class="mt-6 text-center">
+            <p class="text-xs text-white text-opacity-75">Время вызова: 14:55</p>
+        </div>
+    </div>
+
+    <!-- Wireframe Annotation -->
+    <div class="fixed bottom-4 left-4 bg-slate-900 text-white px-4 py-2 rounded-lg text-xs font-mono z-50">
+        Wireframe 05: Ticket - Called State (Window #3)
+    </div>
+</body>
+</html>

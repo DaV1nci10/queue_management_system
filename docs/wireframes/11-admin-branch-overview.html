@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СУО - Обзор филиала</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .pulse-ring {
+            animation: pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulseRing {
+            0%, 100% {
+                transform: scale(0.95);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen">
+    <!-- Header -->
+    <div class="bg-white border-b border-slate-200 sticky top-0 z-40">
+        <div class="px-8 py-5">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl flex items-center justify-center">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-slate-900">Обзор филиала</h1>
+                        <p class="text-sm text-slate-600">Мониторинг очередей и производительности</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <!-- Branch Selector -->
+                    <div class="relative">
+                        <select class="h-10 pl-4 pr-10 border-2 border-slate-200 bg-white rounded-lg text-sm font-medium text-slate-900 appearance-none focus:border-emerald-600 focus:outline-none transition-all">
+                            <option>Алматы Центральный</option>
+                            <option>Астана Есиль</option>
+                            <option>Алматы Достык</option>
+                            <option>Астана Кабанбай Батыра</option>
+                        </select>
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Time Display -->
+                    <div class="flex items-center gap-2 px-4 h-10 bg-slate-50 rounded-lg">
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="text-sm font-medium text-slate-700">15:45 · 26 янв 2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="px-8 py-6">
+        <!-- Metrics Cards -->
+        <div class="grid grid-cols-4 gap-6 mb-6">
+            <!-- Waiting Tickets -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-blue-600">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div class="w-2 h-2 bg-blue-500 rounded-full pulse-ring"></div>
+                </div>
+                <p class="text-sm font-semibold text-slate-600 mb-1">В очереди</p>
+                <p class="text-4xl font-black text-slate-900 mb-1">24</p>
+                <p class="text-xs text-slate-500">+3 за последний час</p>
+            </div>
+
+            <!-- Active Managers -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-emerald-600">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"></path>
+                        </svg>
+                    </div>
+                    <div class="w-2 h-2 bg-emerald-500 rounded-full pulse-ring"></div>
+                </div>
+                <p class="text-sm font-semibold text-slate-600 mb-1">Менеджеры</p>
+                <p class="text-4xl font-black text-slate-900 mb-1">8 <span class="text-xl text-slate-400">/ 12</span></p>
+                <p class="text-xs text-slate-500">3 на паузе</p>
+            </div>
+
+            <!-- Average Wait Time -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-amber-600">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <p class="text-sm font-semibold text-slate-600 mb-1">Среднее ожидание</p>
+                <p class="text-4xl font-black text-slate-900 mb-1">18 <span class="text-xl text-slate-400">мин</span></p>
+                <p class="text-xs text-emerald-600 font-medium">↓ -2 мин от нормы</p>
+            </div>
+
+            <!-- Average Service Time -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-purple-600">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+                <p class="text-sm font-semibold text-slate-600 mb-1">Среднее обслуживание</p>
+                <p class="text-4xl font-black text-slate-900 mb-1">15 <span class="text-xl text-slate-400">мин</span></p>
+                <p class="text-xs text-slate-500">73 талона сегодня</p>
+            </div>
+        </div>
+
+        <!-- Two Column Layout -->
+        <div class="grid grid-cols-3 gap-6">
+            <!-- Alerts Panel -->
+            <div class="col-span-2 bg-white rounded-2xl shadow-lg p-6">
+                <div class="flex items-center justify-between mb-5">
+                    <h2 class="text-lg font-bold text-slate-900">Оповещения</h2>
+                    <span class="px-3 py-1 bg-red-100 text-red-700 text-xs font-bold rounded-lg">3 требуют внимания</span>
+                </div>
+
+                <div class="space-y-3">
+                    <!-- Alert 1 - Long Wait -->
+                    <div class="bg-red-50 border-l-4 border-red-600 rounded-xl p-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-red-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-1">
+                                    <h4 class="text-sm font-bold text-red-900">Длительное ожидание</h4>
+                                    <span class="text-xs text-red-700 font-medium">32 мин назад</span>
+                                </div>
+                                <p class="text-sm text-red-800 mb-2">Талон <span class="font-bold">i02</span> ожидает более 30 минут (Иванова А.)</p>
+                                <div class="flex gap-2">
+                                    <button class="h-8 px-3 bg-red-600 hover:bg-red-700 text-white text-xs font-semibold rounded-lg transition-all">
+                                        Просмотреть
+                                    </button>
+                                    <button class="h-8 px-3 bg-white border border-red-300 hover:bg-red-50 text-red-700 text-xs font-semibold rounded-lg transition-all">
+                                        Перенаправить
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alert 2 - Long Service -->
+                    <div class="bg-amber-50 border-l-4 border-amber-600 rounded-xl p-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-amber-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-1">
+                                    <h4 class="text-sm font-bold text-amber-900">Длительное обслуживание</h4>
+                                    <span class="text-xs text-amber-700 font-medium">15 мин назад</span>
+                                </div>
+                                <p class="text-sm text-amber-800 mb-2">Окно 5 обслуживает клиента более 1 часа (Менеджер: Петрова)</p>
+                                <div class="flex gap-2">
+                                    <button class="h-8 px-3 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-lg transition-all">
+                                        Проверить статус
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alert 3 - Stuck Ticket -->
+                    <div class="bg-orange-50 border-l-4 border-orange-600 rounded-xl p-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-orange-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.618 5.984A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between mb-1">
+                                    <h4 class="text-sm font-bold text-orange-900">Застрявший талон</h4>
+                                    <span class="text-xs text-orange-700 font-medium">2ч 45м назад</span>
+                                </div>
+                                <p class="text-sm text-orange-800 mb-2">Талон <span class="font-bold">m15</span> в статусе "Обслуживание" более 3 часов. Автозакрытие через 15 мин.</p>
+                                <div class="flex gap-2">
+                                    <button class="h-8 px-3 bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold rounded-lg transition-all">
+                                        Закрыть вручную
+                                    </button>
+                                    <button class="h-8 px-3 bg-white border border-orange-300 hover:bg-orange-50 text-orange-700 text-xs font-semibold rounded-lg transition-all">
+                                        Связаться с менеджером
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Success Info -->
+                    <div class="bg-emerald-50 border-l-4 border-emerald-600 rounded-xl p-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-emerald-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="text-sm font-bold text-emerald-900 mb-1">Нормальная работа</h4>
+                                <p class="text-sm text-emerald-800">Все остальные талоны обслуживаются в пределах нормы</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manager Status -->
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+                <h2 class="text-lg font-bold text-slate-900 mb-5">Статус менеджеров</h2>
+
+                <div class="space-y-3">
+                    <!-- Active Manager -->
+                    <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center">
+                                    <span class="text-sm font-black text-white">3</span>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-900">Иванов И.</p>
+                                    <p class="text-xs text-slate-500">Окно 3</p>
+                                </div>
+                            </div>
+                            <span class="w-2 h-2 bg-emerald-500 rounded-full pulse-ring"></span>
+                        </div>
+                        <div class="text-xs">
+                            <p class="text-emerald-700 font-medium mb-1">Обслуживает: i02</p>
+                            <p class="text-slate-600">Обслужено: 12 · 3ч 32м</p>
+                        </div>
+                    </div>
+
+                    <!-- Paused Manager -->
+                    <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 bg-amber-600 rounded-lg flex items-center justify-center">
+                                    <span class="text-sm font-black text-white">5</span>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-900">Петрова А.</p>
+                                    <p class="text-xs text-slate-500">Окно 5</p>
+                                </div>
+                            </div>
+                            <span class="px-2 py-0.5 bg-amber-200 text-amber-800 text-xs font-bold rounded">Пауза</span>
+                        </div>
+                        <div class="text-xs">
+                            <p class="text-slate-600">Обслужено: 8 · 2ч 15м</p>
+                        </div>
+                    </div>
+
+                    <!-- Active Managers (compact list) -->
+                    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                        <p class="text-xs font-semibold text-slate-700 mb-2">Активные (6):</p>
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-600">Окно 1: Сидорова М.</span>
+                                <span class="text-emerald-600 font-medium">↑ 15</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-600">Окно 2: Козлов Д.</span>
+                                <span class="text-emerald-600 font-medium">↑ 14</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-600">Окно 4: Нуралиева А.</span>
+                                <span class="text-emerald-600 font-medium">↑ 11</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-600">Окно 6: Каримов Б.</span>
+                                <span class="text-emerald-600 font-medium">↑ 10</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-600">Окно 7: Жанбаев С.</span>
+                                <span class="text-emerald-600 font-medium">↑ 9</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-600">Окно 8: Абдуллина Р.</span>
+                                <span class="text-emerald-600 font-medium">↑ 6</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Offline -->
+                    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                        <p class="text-xs font-semibold text-slate-700 mb-1">Не в сети (4):</p>
+                        <p class="text-xs text-slate-500">Окна: 9, 10, 11, 12</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wireframe Annotation -->
+    <div class="fixed bottom-4 left-4 bg-slate-900 text-white px-4 py-2 rounded-lg text-xs font-mono z-50">
+        Wireframe 11: Admin Branch Overview Dashboard
+    </div>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СУО - Перенаправление (ошибка)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+            20%, 40%, 60%, 80% { transform: translateX(4px); }
+        }
+
+        .shake-animation {
+            animation: shake 0.5s;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-6">
+    <!-- Modal Backdrop -->
+    <div class="modal-backdrop fixed inset-0"></div>
+
+    <!-- Modal -->
+    <div class="relative z-10 w-full max-w-2xl bg-white rounded-2xl shadow-2xl">
+        <!-- Modal Header -->
+        <div class="px-6 py-5 border-b border-slate-200">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Перенаправление клиента</h2>
+                    <p class="text-sm text-slate-600 mt-1">Талон i02 · Иванова Анна Сергеевна</p>
+                </div>
+                <button class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-slate-100 transition-all">
+                    <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="px-6 py-6 space-y-6">
+            <!-- Current Ticket Info -->
+            <div class="bg-slate-50 rounded-xl p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-semibold text-slate-600 uppercase tracking-wide">Текущий талон</span>
+                    <span class="px-2.5 py-1 bg-slate-200 text-slate-700 text-xs font-bold rounded">ФЛ</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-red-600 rounded-xl flex items-center justify-center">
+                        <span class="text-xl font-black text-white">i02</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-slate-900">Иванова Анна Сергеевна</p>
+                        <p class="text-xs text-slate-500">Физическое лицо · Консультация по кредитам</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Redirect Type Selection -->
+            <div>
+                <label class="block text-sm font-semibold text-slate-900 mb-3">
+                    Тип перенаправления
+                </label>
+                <div class="grid grid-cols-2 gap-3">
+                    <!-- By Window -->
+                    <div>
+                        <input type="radio" id="redirect-window" name="redirect-type" value="window" class="peer hidden" />
+                        <label for="redirect-window" class="flex items-center gap-3 p-4 border-2 border-slate-200 rounded-xl cursor-pointer peer-checked:border-emerald-600 peer-checked:bg-emerald-50 hover:border-slate-300 transition-all">
+                            <div class="w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-slate-900">По окну</p>
+                                <p class="text-xs text-slate-500">Конкретный менеджер</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- By Service -->
+                    <div>
+                        <input type="radio" id="redirect-service" name="redirect-type" value="service" class="peer hidden" checked />
+                        <label for="redirect-service" class="flex items-center gap-3 p-4 border-2 border-emerald-600 bg-emerald-50 rounded-xl cursor-pointer hover:border-emerald-700 transition-all">
+                            <div class="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-slate-900">По услуге</p>
+                                <p class="text-xs text-slate-500">Другая услуга</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Selection with Error -->
+            <div>
+                <label class="block text-sm font-semibold text-slate-900 mb-2">
+                    Выберите услугу для перенаправления
+                </label>
+                <div class="relative shake-animation">
+                    <select class="w-full h-12 px-4 pr-10 border-2 border-red-600 bg-red-50 rounded-xl text-slate-900 appearance-none focus:outline-none transition-all">
+                        <option value="">Выберите услугу...</option>
+                        <option value="fl-account">ФЛ: Открытие счета</option>
+                        <option value="fl-credit">ФЛ: Консультация по кредитам</option>
+                        <option value="fl-transfer">ФЛ: Денежные переводы</option>
+                        <option value="ul-registration" selected>ЮЛ: Регистрация бизнеса</option>
+                        <option value="ul-account">ЮЛ: Открытие корпоративного счета</option>
+                        <option value="premier">Premier: Премиальное обслуживание</option>
+                    </select>
+                    <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+                        <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Error Message -->
+                <div class="mt-3 bg-red-50 border-2 border-red-600 rounded-xl p-4">
+                    <div class="flex gap-3">
+                        <div class="flex-shrink-0">
+                            <div class="w-10 h-10 bg-red-600 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-sm font-bold text-red-900 mb-1">Перенаправление невозможно</h4>
+                            <p class="text-sm text-red-800 mb-3">
+                                Клиенты сегмента <span class="font-semibold">Физическое лицо (ФЛ)</span> не могут быть перенаправлены на услуги сегмента <span class="font-semibold">Юридическое лицо (ЮЛ)</span>.
+                            </p>
+                            <div class="bg-white bg-opacity-60 rounded-lg p-3 border border-red-300">
+                                <p class="text-xs font-semibold text-red-900 mb-1.5">Доступные варианты:</p>
+                                <ul class="text-xs text-red-800 space-y-1">
+                                    <li class="flex items-start gap-2">
+                                        <svg class="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                        Перенаправить на другую услугу <span class="font-semibold">ФЛ</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <svg class="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                        Завершить обслуживание и попросить клиента создать новый талон <span class="font-semibold">ЮЛ</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <svg class="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                        Перенаправить на услуги <span class="font-semibold">Premier</span> (если клиент подходит)
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reason (disabled because of error) -->
+            <div class="opacity-50">
+                <label class="block text-sm font-semibold text-slate-900 mb-2">
+                    Причина перенаправления
+                    <span class="text-red-600 ml-1">*</span>
+                </label>
+                <textarea
+                    disabled
+                    class="w-full h-20 p-3 border-2 border-slate-200 rounded-xl bg-slate-50 text-slate-500 resize-none cursor-not-allowed"
+                    placeholder="Укажите причину перенаправления клиента..."
+                ></textarea>
+            </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="px-6 py-5 border-t border-slate-200 bg-slate-50 rounded-b-2xl">
+            <div class="flex items-center justify-between">
+                <button class="h-11 px-6 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold rounded-xl transition-all">
+                    Отмена
+                </button>
+                <button disabled class="h-11 px-8 bg-slate-300 text-slate-500 font-semibold rounded-xl cursor-not-allowed">
+                    Перенаправить клиента
+                </button>
+            </div>
+            <div class="mt-3 text-center">
+                <p class="text-xs text-red-600 font-medium">
+                    <svg class="w-3.5 h-3.5 inline-block mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                    Исправьте ошибки для продолжения
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Info Panel -->
+    <div class="fixed top-4 right-4 max-w-xs bg-white rounded-xl shadow-lg p-4 border border-slate-200 z-50">
+        <div class="flex items-start gap-3">
+            <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <div class="flex-1">
+                <h4 class="text-sm font-bold text-slate-900 mb-1">Правила сегментации</h4>
+                <p class="text-xs text-slate-600 mb-2">Клиенты разных сегментов обслуживаются отдельно:</p>
+                <div class="space-y-1.5 text-xs">
+                    <div class="flex items-center gap-2">
+                        <span class="w-5 h-5 bg-slate-200 text-slate-700 text-xs font-bold rounded flex items-center justify-center">ФЛ</span>
+                        <span class="text-slate-600">Физические лица</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-5 h-5 bg-slate-200 text-slate-700 text-xs font-bold rounded flex items-center justify-center">ЮЛ</span>
+                        <span class="text-slate-600">Юридические лица</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-5 h-5 bg-amber-200 text-amber-700 text-xs font-bold rounded flex items-center justify-center">P</span>
+                        <span class="text-slate-600">Premier клиенты</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wireframe Annotation -->
+    <div class="fixed bottom-4 left-4 bg-slate-900 text-white px-4 py-2 rounded-lg text-xs font-mono z-50">
+        Wireframe 10: Redirect Modal - ФЛ→ЮЛ Blocked Error
+    </div>
+</body>
+</html>
