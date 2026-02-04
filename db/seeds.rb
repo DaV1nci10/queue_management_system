@@ -102,15 +102,28 @@ puts 'Creating sample customers and tickets for testing...'
 
 if Rails.env.development?
   # Create some sample customers
+  # Using valid IINs with correct check digits
+  # Format: YYMMDDCXXXXC where:
+  # - YYMMDD: birth date (87-05-15 = May 15, 1987)
+  # - C: century/gender (3=1900s male, 4=1900s female, 5=2000s male, 6=2000s female)
+  # - XXXX: sequence
+  # - C: check digit (calculated using Kazakhstan IIN algorithm)
   customers = [
-    { iin: '870515300123', name: 'Асан Кайсарович', phone: '+77012345678', segment: 'individual' },
-    { iin: '900820400456', name: 'Бибигуль Серикова', phone: '+77019876543', segment: 'individual' },
-    { iin: '850310500789', name: 'Владимир Иванов', phone: '+77011112233', segment: 'individual' }
+    { iin: '870515300129', name: 'Асан Кайсарович', phone: '+77012345678', segment: 'individual' },  # 1987-05-15, male (age 38)
+    { iin: '900820400459', name: 'Бибигуль Серикова', phone: '+77019876543', segment: 'individual' },  # 1990-08-20, female (age 35)
+    { iin: '850310300785', name: 'Владимир Иванов', phone: '+77011112233', segment: 'individual' },   # 1985-03-10, male (age 40)
+    { iin: '920623350104', name: 'Мирас Бикмагамбетов', phone: '+77073332530', segment: 'individual' },  # 1992-06-23, male
+    { iin: '781203401071', name: 'Оксана Пугач', phone: '+77012355631', segment: 'individual' }  # 1978-12-03, female
   ]
 
   customers.each do |customer_attrs|
-    Customer.find_or_create_by!(iin: customer_attrs[:iin]) do |customer|
-      customer.assign_attributes(customer_attrs)
+    begin
+      Customer.find_or_create_by!(iin: customer_attrs[:iin]) do |customer|
+        customer.assign_attributes(customer_attrs)
+      end
+    rescue ActiveRecord::RecordInvalid => e
+      puts "Error creating customer #{customer_attrs[:iin]}: #{e.record.errors.full_messages.join(', ')}"
+      raise
     end
   end
 
